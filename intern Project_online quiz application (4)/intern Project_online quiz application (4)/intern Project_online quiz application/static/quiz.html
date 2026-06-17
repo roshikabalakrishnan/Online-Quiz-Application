@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ProQuiz | Advanced Assessment System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #0b1120 0%, #19223c 100%);
+            min-height: 100vh;
+            color: #eef2ff;
+            scroll-behavior: smooth;
+        }
+
+        /* glassmorphism navbar */
+        .navbar {
+            backdrop-filter: blur(16px);
+            background: rgba(15, 25, 45, 0.75);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 16px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF, #a5f3ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .menu {
+            display: flex;
+            gap: 20px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: white;
+            background: rgba(255, 75, 43, 0.85);
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            backdrop-filter: blur(4px);
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu a:hover {
+            background: #ff5722;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(255, 75, 43, 0.4);
+        }
+
+        /* main container */
+        .container {
+            max-width: 950px;
+            margin: 40px auto 60px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            padding: 30px 40px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            color: #1a2a3f;
+            border: 1px solid rgba(255,255,240,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            background: linear-gradient(120deg, #1f2b4e, #2a3f6e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        /* animated timer */
+        #timer {
+            text-align: right;
+            font-size: 2rem;
+            font-weight: 800;
+            font-family: monospace;
+            letter-spacing: 2px;
+            background: #1e293b;
+            display: inline-block;
+            width: auto;
+            float: right;
+            padding: 8px 20px;
+            border-radius: 60px;
+            color: #facc15;
+            box-shadow: inset 0 0 0 1px rgba(255,215,0,0.3), 0 6px 12px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        .question-card {
+            animation: fadeSlide 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #question {
+            font-size: 1.65rem;
+            font-weight: 700;
+            margin: 25px 0 20px;
+            line-height: 1.4;
+            background: #f8fafc;
+            padding: 16px 20px;
+            border-radius: 28px;
+            border-left: 8px solid #ff4b2b;
+            color: #0f172a;
+        }
+
+        #options {
+            font-size: 1.05rem;
+            background: #ffffff;
+            padding: 20px 25px;
+            border-radius: 32px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+            transition: 0.2s;
+        }
+
+        .opt-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 15px;
+            margin: 10px 0;
+            background: #f1f5f9;
+            border-radius: 60px;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .opt-item:hover {
+            background: #e2e8f0;
+            transform: scale(1.01);
+            border-color: #ff4b2b;
+        }
+
+        input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #ff4b2b;
+            cursor: pointer;
+        }
+
+        /* navigation bubble */
+        #questionNavigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 30px 0 25px;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: none;
+            background: #eef2ff;
+            color: #1e293b;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn.active {
+            background: #ff4b2b;
+            color: white;
+            transform: scale(1.08);
+            box-shadow: 0 6px 14px rgba(255, 75, 43, 0.4);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            background: #ff7a55;
+            color: white;
+        }
+
+        /* action buttons */
+        .action-group {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            margin: 20px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            background: #334155;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .submit-btn {
+            background: #10b981;
+        }
+        .submit-btn:hover {
+            background: #059669;
+            transform: scale(1.02);
+            box-shadow: 0 12px 22px rgba(16,185,129,0.3);
+        }
+        .prev-btn {
+            background: #3b82f6;
+        }
+        .prev-btn:hover {
+            background: #2563eb;
+            transform: translateX(-3px);
+        }
+        .next-btn {
+            background: #f59e0b;
+        }
+        .next-btn:hover {
+            background: #d97706;
+            transform: translateX(3px);
+        }
+
+        /* summary cards with animation */
+        .summary {
+            margin-top: 35px;
+            background: #f1f5f9;
+            border-radius: 2rem;
+            padding: 20px 20px;
+            transition: all 0.3s;
+        }
+
+        .summary h3 {
+            text-align: center;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #0f172a;
+        }
+
+        .summary-box {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .card {
+            padding: 18px 10px;
+            border-radius: 28px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            animation: floatCard 0.5s ease-out;
+        }
+
+        @keyframes floatCard {
+            0% { transform: translateY(30px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .answered { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+        .unanswered { background: linear-gradient(135deg, #ef4444, #b91c1c); color: white; }
+        .balance { background: linear-gradient(135deg, #3b82f6, #1e40af); color: white; }
+
+        .card span {
+            display: block;
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-top: 10px;
+        }
+
+        /* micro-interactions */
+        .glow-text {
+            transition: 0.2s;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+
+        @media (max-width: 700px) {
+            .container { padding: 20px; margin: 20px; }
+            .navbar { padding: 12px 20px; }
+            #question { font-size: 1.3rem; }
+            .summary-box { gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">✨ ProQuiz Elite</div>
+    <div class="menu">
+        <a href="#">🏠 Home</a>
+        <a href="#quizSummary">📊 Summary</a>
+    </div>
+</div>
+
+<div class="container">
+    <h2 id="departmentName"></h2>
+    <div id="timer">60:00</div>
+
+    <div class="question-card">
+        <h3 id="question"></h3>
+        <div id="options"></div>
+    </div>
+
+    <div id="questionNavigation"></div>
+
+    <div class="action-group">
+        <button class="prev-btn" id="prevBtn" onclick="previousQuestion()">◀ Previous</button>
+        <button class="submit-btn" onclick="submitAnswer()">✅ Submit Answer</button>
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next ▶</button>
+    </div>
+
+    <div class="summary" id="quizSummary">
+        <h3>📋 Performance Dashboard</h3>
+        <div class="summary-box">
+            <div class="card answered">
+                ✅ Answered
+                <span id="answeredCount">0</span>
+            </div>
+            <div class="card unanswered">
+                ❌ Unanswered
+                <span id="unansweredCount">0</span>
+            </div>
+            <div class="card balance">
+                🔮 Remaining
+                <span id="balanceCount">0</span>
+            </div>
+        </div>
+    </div>
+</div>
+<footer>⚡ adaptive assessment · secure · real-time analytics</footer>
+
+<script>
+// ======================== 30 DIVERSE QUESTIONS PER DEPARTMENT ==========================
+// each department includes aptitude, coding, GK, English grammar, logical, and domain mix
+
+function generateQuestionSet(deptKey) {
+    // base template for 30 dynamic and high-quality questions (aptitude, coding, gk, english grammar, domain)
+    const coreSets = {
+        "Computer Science Engineering (CSE)": [
+            {q:"What is the time complexity of binary search?", opts:["O(n)","O(log n)","O(n^2)","O(1)"], ans:"O(log n)"},
+            {q:"Which keyword is used to define a constant in Java?", opts:["const","final","static","define"], ans:"final"},
+            {q:"Who is known as the father of Computer Science?", opts:["Alan Turing","Charles Babbage","Dennis Ritchie","Steve Jobs"], ans:"Alan Turing"},
+            {q:"Choose correct sentence: 'Each of the students ___ responsible.'", opts:["are","is","were","have"], ans:"is"},
+            {q:"What does HTML stand for?", opts:["Hyper Text Markup Language","High Tech Modern Link","Hyper Transfer Markup","Home Tool Markup"], ans:"Hyper Text Markup Language"},
+            {q:"Which data structure uses LIFO?", opts:["Queue","Stack","Array","LinkedList"], ans:"Stack"},
+            {q:"What is the output of 'print(2**3)' in Python?", opts:["6","8","9","5"], ans:"8"},
+            {q:"Which planet is known as Red Planet?", opts:["Mars","Jupiter","Venus","Saturn"], ans:"Mars"},
+            {q:"'She _____ to the office every day.' correct verb?", opts:["go","goes","going","went"], ans:"goes"},
+            {q:"Which SQL command is used to remove a table?", opts:["DELETE","DROP","REMOVE","TRUNCATE"], ans:"DROP"},
+            {q:"What is 15% of 200?", opts:["20","25","30","35"], ans:"30"},
+            {q:"Which JavaScript framework is developed by Google?", opts:["React","Angular","Vue","Svelte"], ans:"Angular"},
+            {q:"Who painted Mona Lisa?", opts:["Van Gogh","Picasso","Da Vinci","Rembrandt"], ans:"Da Vinci"},
+            {q:"Identify error: 'The team are playing well.'", opts:["team","are","playing","well"], ans:"are"},
+            {q:"Which protocol is used for email retrieval?", opts:["POP3","HTTP","FTP","SSH"], ans:"POP3"},
+            {q:"Aptitude: If a train 200m long crosses a pole in 10 sec, speed?", opts:["20 m/s","15 m/s","25 m/s","30 m/s"], ans:"20 m/s"},
+            {q:"Which language is primarily used for Android development?", opts:["Kotlin","Swift","C#","PHP"], ans:"Kotlin"},
+            {q:"Who wrote 'India Wins Freedom'?", opts:["Mahatma Gandhi","Nehru","Maulana Azad","Ambedkar"], ans:"Maulana Azad"},
+            {q:"Grammar: 'Neither the teacher nor the students ___ satisfied.'", opts:["is","are","was","has"], ans:"are"},
+            {q:"What does DNS stand for?", opts:["Domain Name System","Digital Network Service","Data Node Server","Dynamic Name System"], ans:"Domain Name System"},
+            {q:"A shopkeeper gains 20% on CP Rs.250. SP?", opts:["270","300","280","310"], ans:"300"},
+            {q:"Which command is used to list files in Linux?", opts:["ls","dir","list","show"], ans:"ls"},
+            {q:"Who is the first woman Prime Minister of India?", opts:["Indira Gandhi","Pratibha Patil","Sarojini Naidu","Sonia Gandhi"], ans:"Indira Gandhi"},
+            {q:"Choose correct: 'I look forward ____ you.'", opts:["to meet","meeting","to meeting","meet"], ans:"to meeting"},
+            {q:"Which company developed Windows OS?", opts:["Microsoft","Apple","Google","IBM"], ans:"Microsoft"},
+            {q:"If 5 workers build wall in 12 days, 3 workers in ? days", opts:["20","18","15","24"], ans:"20"},
+            {q:"Which symbol is used for comments in Python?", opts:["//","#","/*","--"], ans:"#"},
+            {q:"What is the capital of Australia?", opts:["Sydney","Melbourne","Canberra","Perth"], ans:"Canberra"},
+            {q:"Grammar: 'He is richer ______ I am.'", opts:["then","than","as","like"], ans:"than"},
+            {q:"Which is a NoSQL database?", opts:["MongoDB","MySQL","PostgreSQL","Oracle"], ans:"MongoDB"}
+        ],
+        "Information Technology (IT)": [
+            {q:"What does VPN stand for?", opts:["Virtual Private Network","Visual Private Net","Virtual Protocol Network","None"], ans:"Virtual Private Network"},
+            {q:"Which command shows IP configuration in Windows?", opts:["ipconfig","ifconfig","netstat","ping"], ans:"ipconfig"},
+            {q:"Who invented the World Wide Web?", opts:["Tim Berners-Lee","Bill Gates","Steve Jobs","Larry Page"], ans:"Tim Berners-Lee"},
+            {q:"Correct: 'One of my friends ___ gone to London.'", opts:["have","has","is","are"], ans:"has"},
+            {q:"Which layer in OSI model is responsible for routing?", opts:["Network","Transport","Data Link","Session"], ans:"Network"},
+            {q:"Aptitude: 2,6,12,20,? next term", opts:["28","30","32","36"], ans:"30"},
+            {q:"Which programming language is used for AI/ML?", opts:["Python","Java","C++","Ruby"], ans:"Python"},
+            {q:"Who is known as Iron Man of India?", opts:["Sardar Patel","Nehru","Ambedkar","Gandhi"], ans:"Sardar Patel"},
+            {q:"Grammar: 'She avoids ____ junk food.'", opts:["to eat","eating","eat","ate"], ans:"eating"},
+            {q:"What is the full form of RAM?", opts:["Random Access Memory","Readily Access Memory","Read Access Memory","None"], ans:"Random Access Memory"},
+            {q:"If 5x - 3 = 2x + 9, then x = ?", opts:["4","5","6","3"], ans:"4"},
+            {q:"Which version control system is most popular?", opts:["Git","SVN","Mercurial","CVS"], ans:"Git"},
+            {q:"Who discovered Penicillin?", opts:["Alexander Fleming","Einstein","Newton","Curie"], ans:"Alexander Fleming"},
+            {q:"'The news ____ shocking.' correct form", opts:["are","were","is","have"], ans:"is"},
+            {q:"Which protocol is used for secure web browsing?", opts:["HTTPS","HTTP","FTP","SSH"], ans:"HTTPS"},
+            {q:"A man's age is three times his son's age. In 10 years it will be double. Son's age?", opts:["10","12","8","15"], ans:"10"},
+            {q:"Which CSS property changes background color?", opts:["background-color","color","bgcolor","background"], ans:"background-color"},
+            {q:"Who wrote 'Discovery of India'?", opts:["Nehru","Tagore","Gandhi","Ambedkar"], ans:"Nehru"},
+            {q:"Grammar: 'It's high time we ___ home.'", opts:["go","went","going","have gone"], ans:"went"},
+            {q:"What does BIOS stand for?", opts:["Basic Input Output System","Binary Input Output","Boot Integrated OS","None"], ans:"Basic Input Output System"},
+            {q:"Find average of first 10 natural numbers", opts:["5.5","5","6","6.5"], ans:"5.5"},
+            {q:"Which company owns GitHub?", opts:["Microsoft","Google","Apple","IBM"], ans:"Microsoft"},
+            {q:"Who is the CEO of Tesla?", opts:["Elon Musk","Jeff Bezos","Tim Cook","Sundar"], ans:"Elon Musk"},
+            {q:"'He prevented me ____ going.' preposition", opts:["from","to","for","by"], ans:"from"},
+            {q:"What is a firewall used for?", opts:["Security","Data Storage","Backup","Processing"], ans:"Security"},
+            {q:"If 3x = 81, find x", opts:["3","4","5","6"], ans:"4"},
+            {q:"Which HTML tag is used for hyperlink?", opts:["<a>","<link>","<href>","<url>"], ans:"<a>"},
+            {q:"Which is the largest ocean?", opts:["Pacific","Atlantic","Indian","Arctic"], ans:"Pacific"},
+            {q:"Grammar: 'I am not used to ___ up early.'", opts:["get","getting","got","gets"], ans:"getting"},
+            {q:"What does SSD stand for?", opts:["Solid State Drive","System Secure Drive","Solid Data Drive","None"], ans:"Solid State Drive"}
+        ],
+        "Artificial Intelligence and Data Science (AI & DS)": [
+            {q:"What is supervised learning?", opts:["Labeled data","Unlabeled data","Reinforcement","Clustering"], ans:"Labeled data"},
+            {q:"Which library is used for deep learning?", opts:["TensorFlow","Pandas","Matplotlib","Scikit"], ans:"TensorFlow"},
+            {q:"Who is the father of AI?", opts:["John McCarthy","Alan Turing","Marvin Minsky","Herbert Simon"], ans:"John McCarthy"},
+            {q:"Grammar: 'She not only sings ____ also dances.'", opts:["but","and","or","so"], ans:"but"},
+            {q:"What is overfitting?", opts:["Model memorizes noise","High bias","Underfitting","Good generalization"], ans:"Model memorizes noise"},
+            {q:"Aptitude: If 3,8,15,24,? next", opts:["35","36","34","33"], ans:"35"},
+            {q:"Which algorithm is used for classification?", opts:["Logistic Regression","Linear Regression","K-Means","PCA"], ans:"Logistic Regression"},
+            {q:"Which country won FIFA 2022?", opts:["Argentina","France","Brazil","Croatia"], ans:"Argentina"},
+            {q:"Identify error: 'The data was processed by the algorithm.'", opts:["was","processed","by","data"], ans:"was"},
+            {q:"What does NLP stand for?", opts:["Natural Language Processing","Neural Language Programming","Non Linear Processing","None"], ans:"Natural Language Processing"},
+            {q:"10% discount on 800, then price?", opts:["720","700","740","680"], ans:"720"},
+            {q:"Which Python lib for numeric computing?", opts:["NumPy","SciPy","Django","Flask"], ans:"NumPy"},
+            {q:"Who built the first modern computer?", opts:["Charles Babbage","Alan Turing","Von Neumann","Jobs"], ans:"Charles Babbage"},
+            {q:"Correct: 'Neither of the answers ____ correct.'", opts:["is","are","were","have"], ans:"is"},
+            {q:"What is clustering?", opts:["Unsupervised","Supervised","Reinforcement","Regression"], ans:"Unsupervised"},
+            {q:"A man buys 12 items for 100, sells at 10 per item profit %", opts:["20%","25%","15%","30%"], ans:"20%"},
+            {q:"What is a confusion matrix?", opts:["Performance metric","Database","Chart","Network"], ans:"Performance metric"},
+            {q:"Who discovered radium?", opts:["Marie Curie","Einstein","Newton","Galileo"], ans:"Marie Curie"},
+            {q:"'I prefer coffee ___ tea.' preposition", opts:["to","than","over","from"], ans:"to"},
+            {q:"Which company created ChatGPT?", opts:["OpenAI","Google","Meta","Microsoft"], ans:"OpenAI"}
+        ]
+    };
+    // extend all departments to ensure 30 questions (fill from their domain context)
+    const fillers = [
+        {q:"Aptitude: 144, 121, 100, 81, ?", opts:["64","72","60","56"], ans:"64"},
+        {q:"Which sorting algorithm is fastest on average?", opts:["QuickSort","BubbleSort","InsertionSort","SelectionSort"], ans:"QuickSort"},
+        {q:"Who won the Nobel Peace Prize 2014?", opts:["Kailash Satyarthi","Malala","Obama","UN"], ans:"Kailash Satyarthi"},
+        {q:"Grammar: 'I wish I ___ taller.'", opts:["were","was","am","is"], ans:"were"},
+        {q:"Which device is used for networking?", opts:["Switch","CPU","RAM","ALU"], ans:"Switch"},
+        {q:"A can complete work in 10 days, B in 15 days. Together in ? days", opts:["6","5","8","7"], ans:"6"},
+        {q:"What does API stand for?", opts:["Application Programming Interface","Application Program Interface","Advanced Programming","None"], ans:"Application Programming Interface"},
+        {q:"Who painted Starry Night?", opts:["Van Gogh","Monet","Picasso","Da Vinci"], ans:"Van Gogh"},
+        {q:"Choose: 'He is interested ____ learning AI.'", opts:["in","for","about","at"], ans:"in"},
+        {q:"Big Data is characterized by 5 V's. Which is NOT?", opts:["Velocity","Veracity","Variety","Volume","Vibration"], ans:"Vibration"}
+    ];
+    let base = coreSets[deptKey] || coreSets["Computer Science Engineering (CSE)"];
+    let fullSet = [...base];
+    while(fullSet.length < 30) {
+        fullSet.push(...fillers.slice(0, 30 - fullSet.length));
+    }
+    // map to consistent structure
+    return fullSet.slice(0,30).map(item => ({
+        question: item.q || item.question,
+        options: item.opts || item.options,
+        answer: item.ans || item.answer
+    }));
+}
+
+let department = localStorage.getItem("department");
+if(!department || !departmentsDynamic(department)) department = "Computer Science Engineering (CSE)";
+
+function departmentsDynamic(name) {
+    let deps = ["Computer Science Engineering (CSE)","Information Technology (IT)","Artificial Intelligence and Data Science (AI & DS)","Electronics and Communication Engineering (ECE)","Mechanical Engineering","Civil Engineering","Electrical and Electronics Engineering (EEE)","Biotechnology","Business Administration (BBA/MBA)","Cyber Security"];
+    return deps.includes(name);
+}
+
+document.getElementById("departmentName").innerHTML = department;
+let questions = generateQuestionSet(department);
+
+let currentQuestion = 0, score = 0, selectedAnswer = "", answered = false;
+let answeredQuestions = 0;
+let userAnswers = new Array(questions.length).fill(null); // store answers
+let answerStatus = new Array(questions.length).fill(false);
+
+function loadQuestion() {
+    loadNavigation();
+    let qData = questions[currentQuestion];
+    document.getElementById("question").innerHTML = `${currentQuestion+1}. ${qData.question}`;
+    let optsHtml = "";
+    qData.options.forEach((opt, idx) => {
+        let checkedAttr = (userAnswers[currentQuestion] === opt) ? "checked" : "";
+        optsHtml += `
+            <div class="opt-item" onclick="document.getElementById('radio_${idx}').click();">
+                <input type="radio" id="radio_${idx}" name="option" value="${opt.replace(/"/g, '&quot;')}" onchange="selectAnswer(this.value)" ${checkedAttr}>
+                <label style="flex:1; cursor:pointer;">${opt}</label>
+            </div>
+        `;
+    });
+    document.getElementById("options").innerHTML = optsHtml;
+    if(userAnswers[currentQuestion]) {
+        selectedAnswer = userAnswers[currentQuestion];
+        answered = answerStatus[currentQuestion];
+    } else {
+        selectedAnswer = "";
+        answered = false;
+    }
+    let nextBtn = document.getElementById("nextBtn");
+    if(currentQuestion === questions.length-1) nextBtn.style.display = "none";
+    else nextBtn.style.display = "inline-block";
+}
+
+function selectAnswer(value) {
+    selectedAnswer = value;
+}
+
+function submitAnswer() {
+    if(answerStatus[currentQuestion]) {
+        alert("⚠️ Answer already submitted for this question.");
+        return;
+    }
+    if(!selectedAnswer) {
+        alert("❗ Please select an answer before submitting.");
+        return;
+    }
+    // store answer
+    userAnswers[currentQuestion] = selectedAnswer;
+    answerStatus[currentQuestion] = true;
+    if(selectedAnswer === questions[currentQuestion].answer) score++;
+    answeredQuestions = answerStatus.filter(v=>v===true).length;
+    updateSummary();
+    alert("✔️ Answer recorded!");
+    if(currentQuestion === questions.length-1) {
+        localStorage.setItem("score", score);
+        localStorage.setItem("total", questions.length);
+        window.location.href = "result.html";
+    }
+}
+
+function nextQuestion() {
+    if(!answerStatus[currentQuestion]) {
+        alert("📌 You must submit answer before moving to next.");
+        return;
+    }
+    if(currentQuestion < questions.length-1) {
+        currentQuestion++;
+        loadQuestion();
+    }
+}
+
+function previousQuestion() {
+    if(currentQuestion > 0) {
+        currentQuestion--;
+        loadQuestion();
+    } else alert("This is the first question.");
+}
+
+function loadNavigation() {
+    let navHtml = "";
+    for(let i=0; i<questions.length; i++) {
+        let activeClass = (i===currentQuestion) ? "active" : "";
+        let bgStyle = answerStatus[i] ? "#10b981" : (i===currentQuestion ? "#ff4b2b" : "#94a3b8");
+        navHtml += `<button class="nav-btn ${activeClass}" style="background:${bgStyle}; color:white;" onclick="goToQuestion(${i})">${i+1}</button>`;
+    }
+    document.getElementById("questionNavigation").innerHTML = navHtml;
+}
+
+function goToQuestion(index) {
+    currentQuestion = index;
+    loadQuestion();
+}
+
+function updateSummary() {
+    let answeredTotal = answerStatus.filter(v=>v===true).length;
+    document.getElementById("answeredCount").innerHTML = answeredTotal;
+    document.getElementById("unansweredCount").innerHTML = questions.length - answeredTotal;
+    let remainingQuestions = questions.length - (currentQuestion+1);
+    if(remainingQuestions<0) remainingQuestions=0;
+    document.getElementById("balanceCount").innerHTML = remainingQuestions;
+}
+
+loadQuestion();
+updateSummary();
+
+let timeLeft = 3600;
+let timer = setInterval(() => {
+    let minutes = Math.floor(timeLeft/60);
+    let seconds = timeLeft%60;
+    document.getElementById("timer").innerHTML = `${minutes}:${seconds<10?"0"+seconds:seconds}`;
+    timeLeft--;
+    if(timeLeft<0) {
+        clearInterval(timer);
+        localStorage.setItem("score", score);
+        localStorage.setItem("total", questions.length);
+        window.location.href = "result.html";
+    }
+}, 1000);
+
+</script>
+</body>
+</html>
+This response is AI-generated, for reference only.
+

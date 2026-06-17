@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Result Page</title>
+
+<style>
+/* ===== BACKGROUND ===== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #1e3c72, #2a5298, #6dd5ed, #2193b0);
+    background-size: 400% 400%;
+    animation: bgMove 10s ease infinite;
+    overflow: hidden;
+}
+
+@keyframes bgMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* floating glow circles */
+body::before, body::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    filter: blur(60px);
+    animation: float 6s infinite alternate;
+}
+
+body::before { top: 10%; left: 15%; }
+body::after { bottom: 10%; right: 15%; }
+
+@keyframes float {
+    from { transform: translateY(0px); }
+    to { transform: translateY(40px); }
+}
+
+/* ===== CARD ===== */
+.card {
+    background: rgba(255,255,255,0.15);
+    -webkit-backdrop-filter: blur(15px); /* Safari support */
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 40px;
+    width: 420px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.2);
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* ===== TITLE ===== */
+.title {
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* ===== CIRCLE PROGRESS ===== */
+.circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    margin: 20px auto;
+    background: conic-gradient(#00ffcc 0%, #ffffff20 0%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0,255,204,0.5);
+}
+
+.circle span {
+    position: absolute;
+}
+
+/* ===== TEXT ===== */
+#status {
+    font-size: 20px;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+    margin-top: 25px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 15px rgba(0,198,255,0.6);
+}
+
+a {
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="title">🎉 Result Summary</div>
+
+    <div class="circle" id="circle">
+        <span id="percentText">0%</span>
+    </div>
+
+    <h2 id="status"></h2>
+
+    <a href="index.html">
+        <button class="btn">🏠 Go to Home</button>
+    </a>
+
+</div>
+
+<script>
+
+let score = localStorage.getItem("score");
+let total = localStorage.getItem("total");
+
+let percent = 0;
+
+if (score !== null && total !== null) {
+
+    score = Number(score);
+    total = Number(total);
+
+    if (total > 0) {
+        percent = (score / total) * 100;
+    }
+
+} else {
+    document.getElementById("percentText").innerHTML = "0%";
+    document.getElementById("status").innerHTML = "No Result Found";
+}
+
+let circle = document.getElementById("circle");
+let percentText = document.getElementById("percentText");
+let status = document.getElementById("status");
+
+let current = 0;
+
+// animation for counting
+let interval = setInterval(() => {
+
+    if (current >= percent) {
+        clearInterval(interval);
+    } else {
+        current++;
+        percentText.innerHTML = current.toFixed(0) + "%";
+
+        circle.style.background =
+        `conic-gradient(#00ffcc ${current * 3.6}deg, #ffffff20 0deg)`;
+    }
+
+}, 10);
+
+// status logic
+setTimeout(() => {
+    if (percent >= 65) {
+        status.innerHTML = "✔ ELIGIBLE";
+        status.style.color = "#00ffcc";
+    } else {
+        status.innerHTML = "✖ NOT ELIGIBLE";
+        status.style.color = "#ff4d4d";
+    }
+}, 1000);
+
+</script>
+
+</body>
+</html>

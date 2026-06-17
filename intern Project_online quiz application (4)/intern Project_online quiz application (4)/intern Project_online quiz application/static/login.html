@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Login Page</title>
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(135deg,#1d2671,#c33764);
+    position:relative;
+}
+
+/* ANIMATED CIRCLES */
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.1);
+    animation:float 6s infinite ease-in-out;
+}
+
+.circle1{
+    width:200px;
+    height:200px;
+    top:50px;
+    left:80px;
+}
+
+.circle2{
+    width:300px;
+    height:300px;
+    bottom:50px;
+    right:60px;
+    animation-delay:2s;
+}
+
+.circle3{
+    width:150px;
+    height:150px;
+    top:60%;
+    left:20%;
+    animation-delay:4s;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-20px);
+    }
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* LOGIN CARD */
+
+.container{
+    width:400px;
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.12);
+    -webkit-backdrop-filter:blur(15px);
+    backdrop-filter:blur(15px);
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+    border:1px solid rgba(255,255,255,0.2);
+    text-align:center;
+    position:relative;
+    z-index:1;
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0px);
+    }
+}
+
+.logo{
+    width:90px;
+    height:90px;
+    margin:auto;
+    margin-bottom:20px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#00dbde,#fc00ff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:40px;
+    color:white;
+    box-shadow:0 0 20px rgba(255,255,255,0.4);
+}
+
+h2{
+    color:white;
+    margin-bottom:30px;
+    font-size:32px;
+    font-weight:600;
+}
+
+.input-box{
+    position:relative;
+    margin-bottom:25px;
+}
+
+.input-box input{
+    width:100%;
+    padding:15px 15px 15px 50px;
+    border:none;
+    border-radius:15px;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    font-size:16px;
+    outline:none;
+    transition:0.3s;
+}
+
+.input-box input::placeholder{
+    color:#eee;
+}
+
+.input-box input:focus{
+    background:rgba(255,255,255,0.25);
+    transform:scale(1.02);
+    box-shadow:0 0 10px rgba(255,255,255,0.3);
+}
+
+.input-box span{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    color:white;
+    font-size:18px;
+}
+
+/* BUTTON */
+
+.btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(135deg,#00dbde,#fc00ff);
+    color:white;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 4px 15px rgba(0,0,0,0.3);
+}
+
+.btn:hover{
+    transform:translateY(-3px) scale(1.03);
+    box-shadow:0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* OTP SECTION */
+
+#otpSection{
+    display:none;
+    margin-top:30px;
+    padding:20px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.15);
+    border:1px solid rgba(255,255,255,0.2);
+    animation:showOtp 0.5s ease;
+}
+
+@keyframes showOtp{
+    from{
+        opacity:0;
+        transform:scale(0.8);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+#otpSection h3{
+    color:white;
+    margin-bottom:10px;
+}
+
+#otpText{
+    color:#fff;
+    font-size:18px;
+    margin-bottom:20px;
+    font-weight:bold;
+}
+
+.verify-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(135deg,#43e97b,#38f9d7);
+    color:white;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.verify-btn:hover{
+    transform:scale(1.03);
+}
+
+/* FOOTER TEXT */
+
+.footer{
+    margin-top:20px;
+    color:#f1f1f1;
+    font-size:14px;
+    opacity:0.9;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:450px){
+
+.container{
+    width:90%;
+    padding:30px 20px;
+}
+
+h2{
+    font-size:26px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- BACKGROUND ANIMATION -->
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+<div class="circle circle3"></div>
+
+<!-- LOGIN BOX -->
+
+<div class="container">
+
+<div class="logo">🔒</div>
+
+<h2>Welcome Back</h2>
+
+<form onsubmit="return goToDepartment()">
+
+<div class="input-box">
+<span>📧</span>
+<input type="email" id="email" required placeholder="Enter your email">
+</div>
+
+<div class="input-box">
+<span>🔑</span>
+<input type="password" id="password" required placeholder="Enter your password">
+</div>
+
+<input type="submit" value="Login" class="btn">
+
+</form>
+
+<!-- OTP SECTION -->
+
+<div id="otpSection">
+
+<h3>Email Verification</h3>
+
+<p id="otpText"></p>
+
+<div class="input-box">
+<span>🔐</span>
+<input type="text" id="otpInput" placeholder="Enter Verification Code">
+</div>
+
+<button onclick="verifyOTP()" class="verify-btn">
+Verify Code
+</button>
+
+</div>
+
+<div class="footer">
+Secure Student Login System
+</div>
+
+</div>
+
+<script>
+
+let generatedOTP = "";
+let storedEmail = "";
+let storedPassword = "";
+
+// LOGIN FUNCTION
+
+function goToDepartment(){
+
+let email = document.getElementById("email").value.trim();
+let password = document.getElementById("password").value.trim();
+
+// GET REGISTERED DATA
+
+storedEmail = localStorage.getItem("regEmail");
+storedPassword = localStorage.getItem("regPassword");
+
+// CHECK ACCOUNT
+
+if(!storedEmail || !storedPassword){
+
+    alert("No registered account found. Please register first.");
+
+    window.location.href = "registered.html";
+
+    return false;
+}
+
+// VALIDATE LOGIN
+
+if(email === storedEmail && password === storedPassword){
+
+    generatedOTP = Math.floor(100000 + Math.random() * 900000);
+
+    document.getElementById("otpText").innerText =
+    "Your verification code is: " + generatedOTP;
+
+    document.getElementById("otpSection").style.display = "block";
+
+    alert("Login successful. Please verify your code.");
+
+}else{
+
+    alert("Invalid Email or Password");
+
+}
+
+return false;
+
+}
+
+// VERIFY OTP
+
+function verifyOTP(){
+
+let inputOTP = document.getElementById("otpInput").value.trim();
+
+if(inputOTP == generatedOTP){
+
+    sessionStorage.setItem("userEmail", storedEmail);
+
+    alert("Verification Successful!");
+
+    window.location.href = "department.html";
+
+}else{
+
+    alert("Incorrect Verification Code!");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Registration</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(to right,#4facfe,#00f2fe);
+}
+
+/* MAIN CONTAINER */
+
+.container{
+    width:850px;
+    height:500px;
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    display:flex;
+    box-shadow:0 0 25px rgba(0,0,0,0.3);
+}
+
+/* LEFT BOX */
+
+.left-box{
+    width:50%;
+    background:linear-gradient(135deg,#0072ff,#00c6ff);
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+    text-align:center;
+}
+
+.left-box h1{
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+.left-box p{
+    font-size:16px;
+    line-height:25px;
+}
+
+/* RIGHT BOX */
+
+.right-box{
+    width:50%;
+    padding:30px;
+    overflow:auto;
+}
+
+/* REGISTER TITLE */
+
+.right-box h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+
+/* INPUT BOX */
+
+.input-box{
+    margin-bottom:14px;
+}
+
+.input-box label{
+    display:block;
+    margin-bottom:5px;
+    font-size:14px;
+    font-weight:bold;
+}
+
+.input-field{
+    position:relative;
+}
+
+.input-field i{
+    position:absolute;
+    left:12px;
+    top:12px;
+    color:gray;
+}
+
+.input-field input{
+    width:100%;
+    padding:11px 11px 11px 38px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    outline:none;
+    transition:0.3s;
+}
+
+.input-field input:focus{
+    border-color:#0072ff;
+    box-shadow:0 0 5px #0072ff;
+}
+
+/* PASSWORD */
+
+.show-password{
+    margin-top:5px;
+    font-size:13px;
+}
+
+/* BUTTON */
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:linear-gradient(to right,#0072ff,#00c6ff);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.02);
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.container{
+    flex-direction:column;
+    width:95%;
+    height:auto;
+}
+
+.left-box,
+.right-box{
+    width:100%;
+}
+
+.left-box{
+    padding:40px 20px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LEFT SIDE -->
+
+<div class="left-box">
+
+<h1>Welcome</h1>
+
+<p>
+Create your student account and access
+all student services easily.
+</p>
+
+</div>
+
+<!-- RIGHT SIDE -->
+
+<div class="right-box">
+
+<h2>Register</h2>
+
+<form onsubmit="return registerUser()">
+
+<div class="input-box">
+<label>Name</label>
+
+<div class="input-field">
+<i class="fa fa-user"></i>
+<input type="text" id="name"
+placeholder="Enter Name" required>
+</div>
+
+</div>
+
+<div class="input-box">
+<label>Father Name</label>
+
+<div class="input-field">
+<i class="fa fa-user-tie"></i>
+<input type="text" id="father"
+placeholder="Father Name" required>
+</div>
+
+</div>
+
+<div class="input-box">
+<label>Aadhar Number</label>
+
+<div class="input-field">
+<i class="fa fa-id-card"></i>
+<input type="text" id="aadhar"
+maxlength="12"
+placeholder="12 Digit Aadhar" required>
+</div>
+
+</div>
+
+<div class="input-box">
+<label>Mobile Number</label>
+
+<div class="input-field">
+<i class="fa fa-phone"></i>
+<input type="text" id="mobile"
+maxlength="10"
+placeholder="Mobile Number" required>
+</div>
+
+</div>
+
+<div class="input-box">
+<label for="dob">Date of Birth</label>
+
+<div class="input-field">
+<i class="fa fa-calendar"></i>
+<input type="date" id="dob" required title="Date of Birth">
+</div>
+
+</div>
+
+<div class="input-box">
+<label>Email ID</label>
+
+<div class="input-field">
+<i class="fa fa-envelope"></i>
+<input type="email" id="email"
+placeholder="Email Address" required>
+</div>
+
+</div>
+
+<div class="input-box">
+<label>Password</label>
+
+<div class="input-field">
+<i class="fa fa-lock"></i>
+<input type="password" id="password"
+placeholder="Password" required>
+</div>
+
+</div>
+
+<div class="input-box">
+<label>Confirm Password</label>
+
+<div class="input-field">
+<i class="fa fa-key"></i>
+<input type="password"
+id="confirmPassword"
+placeholder="Confirm Password"
+required>
+</div>
+
+<div class="show-password">
+<input type="checkbox" id="showPassword"
+onclick="togglePassword()">
+<label for="showPassword">Show Password</label>
+</div>
+
+</div>
+
+<button type="submit">
+Register
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+function togglePassword(){
+
+let password =
+document.getElementById("password");
+
+let confirmPassword =
+document.getElementById("confirmPassword");
+
+if(password.type === "password"){
+
+    password.type = "text";
+    confirmPassword.type = "text";
+
+}else{
+
+    password.type = "password";
+    confirmPassword.type = "password";
+
+}
+
+}
+
+function registerUser(){
+
+let aadhar =
+document.getElementById("aadhar").value.trim();
+
+let mobile =
+document.getElementById("mobile").value.trim();
+
+let password =
+document.getElementById("password").value.trim();
+
+let confirmPassword =
+document.getElementById("confirmPassword").value.trim();
+
+if(aadhar.length !== 12 || isNaN(aadhar)){
+
+    alert("Aadhar Number must be 12 digits");
+    return false;
+
+}
+
+if(mobile.length !== 10 || isNaN(mobile)){
+
+    alert("Mobile Number must be 10 digits");
+    return false;
+
+}
+
+if(password !== confirmPassword){
+
+    alert("Passwords do not match!");
+    return false;
+
+}
+
+alert("Registration Successful!");
+
+window.location.href = "login.html";
+
+return false;
+
+}
+
+</script>
+
+</body>
+</html>

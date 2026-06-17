@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Department Selection Page</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(135deg,#141e30,#243b55);
+    position:relative;
+}
+
+/* Animated Background */
+
+body::before{
+    content:"";
+    position:absolute;
+    width:600px;
+    height:600px;
+    background:rgba(255,255,255,0.08);
+    border-radius:50%;
+    top:-200px;
+    left:-150px;
+    animation:move1 8s infinite alternate;
+}
+
+body::after{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:rgba(255,255,255,0.05);
+    border-radius:50%;
+    bottom:-180px;
+    right:-120px;
+    animation:move2 8s infinite alternate;
+}
+
+@keyframes move1{
+    from{
+        transform:translateY(0px);
+    }
+    to{
+        transform:translateY(50px);
+    }
+}
+
+@keyframes move2{
+    from{
+        transform:translateY(0px);
+    }
+    to{
+        transform:translateY(-50px);
+    }
+}
+
+/* Main Card */
+
+.container{
+    width:450px;
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.12);
+    -webkit-backdrop-filter:blur(15px);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 10px 35px rgba(0,0,0,0.4);
+    position:relative;
+    z-index:10;
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Heading */
+
+.logo{
+    text-align:center;
+    font-size:55px;
+    color:#00e5ff;
+    margin-bottom:10px;
+}
+
+h2{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+    font-size:30px;
+    letter-spacing:1px;
+}
+
+/* Label */
+
+label{
+    display:block;
+    margin-bottom:12px;
+    color:#fff;
+    font-size:18px;
+    font-weight:600;
+}
+
+/* Select Box */
+
+.select-box{
+    position:relative;
+}
+
+select{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    font-size:16px;
+    outline:none;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    cursor:pointer;
+    transition:0.4s;
+    appearance:none;
+}
+
+select:hover{
+    background:rgba(255,255,255,0.25);
+}
+
+select option{
+    color:black;
+}
+
+.select-box i{
+    position:absolute;
+    top:18px;
+    right:18px;
+    color:white;
+    pointer-events:none;
+}
+
+/* Button */
+
+button{
+    width:100%;
+    margin-top:30px;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    font-size:18px;
+    font-weight:bold;
+    color:white;
+    background:linear-gradient(135deg,#00c6ff,#0072ff);
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 5px 15px rgba(0,114,255,0.4);
+}
+
+button:hover{
+    transform:translateY(-3px) scale(1.03);
+    background:linear-gradient(135deg,#ff512f,#dd2476);
+    box-shadow:0 10px 20px rgba(221,36,118,0.5);
+}
+
+/* Info Box */
+
+.info{
+    margin-top:25px;
+    background:rgba(255,255,255,0.1);
+    padding:18px;
+    border-radius:15px;
+    color:#fff;
+    line-height:28px;
+    font-size:15px;
+    border-left:5px solid #00e5ff;
+}
+
+.info i{
+    color:#00ff9d;
+    margin-right:8px;
+}
+
+/* Responsive */
+
+@media(max-width:500px){
+
+.container{
+    width:90%;
+    padding:25px;
+}
+
+h2{
+    font-size:24px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+        <i class="fa-solid fa-graduation-cap"></i>
+    </div>
+
+    <h2>Department Selection</h2>
+
+    <form>
+
+        <label for="department">
+            Choose Your Department
+        </label>
+
+        <div class="select-box">
+
+            <select id="department" name="department">
+
+                <option>
+                    Computer Science Engineering (CSE)
+                </option>
+
+                <option>
+                    Information Technology (IT)
+                </option>
+
+                <option>
+                    Artificial Intelligence and Data Science (AI & DS)
+                </option>
+
+                <option>
+                    Electronics and Communication Engineering (ECE)
+                </option>
+
+                <option>
+                    Mechanical Engineering
+                </option>
+
+                <option>
+                    Civil Engineering
+                </option>
+
+                <option>
+                    Electrical and Electronics Engineering (EEE)
+                </option>
+
+                <option>
+                    Biotechnology
+                </option>
+
+                <option>
+                    Business Administration (BBA/MBA)
+                </option>
+
+                <option>
+                    Cyber Security
+                </option>
+
+            </select>
+
+            <i class="fa-solid fa-angle-down"></i>
+
+        </div>
+
+        <button type="button" onclick="startQuiz()">
+            <i class="fa-solid fa-play"></i>
+            Start Quiz
+        </button>
+
+    </form>
+
+    <div class="info">
+
+        <p>
+            <i class="fa-solid fa-circle-check"></i>
+            Select your preferred department.
+        </p>
+
+        <p>
+            <i class="fa-solid fa-circle-check"></i>
+            Quiz contains department-based questions.
+        </p>
+
+        <p>
+            <i class="fa-solid fa-circle-check"></i>
+            Complete the quiz within the time limit.
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+function startQuiz(){
+
+    let selectedDepartment =
+    document.getElementById("department").value;
+
+    localStorage.setItem(
+        "department",
+        selectedDepartment
+    );
+
+    window.location.href = "quiz.html";
+
+}
+
+</script>
+
+</body>
+</html>
